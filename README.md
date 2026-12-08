@@ -63,6 +63,10 @@ The allocation methods are described and compared in:
 
 Alharbi MKM. Placement Priority Versus Grade Point Average in the Allocation of Students to Hospitals and Research Projects: Simulation Study.
 
+## Licence
+
+The program is free for research, teaching and any other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use needs a separate written licence from the author, granted in return for 50% of the profits from that use.
+
 ## Author
 
 Dr Mohammed Khalaf Alharbi

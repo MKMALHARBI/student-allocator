@@ -1,0 +1,7 @@
+﻿student_id,name,gpa,choice_1,choice_2,choice_3,choice_4,choice_5,priority_place,priority_reason,priority_note
+S001,Student 1,2.73,Hospital A,Hospital B,Hospital D,Hospital C,Hospital E,Hospital A,transport,
+S002,Student 2,2.12,Hospital A,Hospital B,Hospital C,Hospital D,Hospital E,,,
+S003,Student 3,2.44,Hospital C,Hospital B,Hospital A,Hospital D,Hospital E,Hospital C,disability,
+S004,Student 4,3.63,Hospital D,Hospital A,Hospital B,Hospital C,Hospital E,,,
+S005,Student 5,3.24,Hospital B,Hospital A,Hospital C,Hospital E,Hospital D,,,
+S006,Student 6,3.59,Hospital B,Hospital A,Hospital D,Hospital C,Hospital E,,,

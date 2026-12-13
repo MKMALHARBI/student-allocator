@@ -69,23 +69,37 @@ The hospitals or projects and the number of students each can take. **Add place*
 
 ![Settings page](images/en_05_settings.png)
 
-**Allocation method**
+**Allocation method**: choose a method from the list; deferred acceptance is the default. The methods are grouped by the information they use. The line under the list names the settings the chosen method uses, and the settings it does not use are switched off.
 
-- **Deferred acceptance**, for when places order students by priority, then GPA. Each place orders students by priority, then GPA. Students apply to their choices in order, and a place keeps the best applicants it can seat. No student is left wanting a place that took a student ranked below them there, and no student gains by ranking places untruthfully when the number of choices is unlimited.
-- **GPA order**, for when GPA alone decides. Students choose one at a time in order of GPA (then any extra criteria), and each takes their highest choice that still has a seat. Priorities are set aside, and no student loses a place to a student with a lower GPA.
+*Use the places' orders*
 
-**Priority** (deferred acceptance only)
+- **Deferred acceptance**: each place orders students by priority, then GPA. Students apply to their choices in order; a place keeps the best applicants it can seat. No student is left wanting a place that took a student ranked below them there, and no student gains by ranking places untruthfully when the number of choices is unlimited.
+- **Super-stable matching**: as in deferred acceptance, each place orders students by priority, then GPA, but students equal on every criterion stay equal: no lottery breaks their tie. No student is left wanting a place that took a student ranked below or equal to them there. Such an allocation may not exist; the program then says so.
+- **Boston mechanism**: each place orders students by priority, then GPA. In step 1, each place takes, in its order, the students who chose it first; in step 2, students not yet placed apply to their second choice, which takes them only into the seats it still has; and so on. Places become final at each step, so a student can be passed over by a student ranked below them who chose the place higher, and a student can gain by ranking places untruthfully.
+
+*GPA order at every place*
+
+- **GPA order**: students choose one at a time in order of GPA (then any extra criteria); each takes their highest choice that still has a seat. Priorities are set aside. No student loses a place to a student with a lower GPA.
+
+*Ignore the places' orders*
+
+- **Random serial dictatorship**: students choose one at a time in an order drawn by lottery; each takes their highest choice that still has a seat. Priorities and GPA are set aside. No student gains by ranking places untruthfully when the number of choices is unlimited.
+- **Probabilistic serial**: each student receives shares of their choices in order: all students take shares of their highest choice that still has seats, at the same speed, until its seats run out. A student's shares are their chances of each place, and the lottery draws one allocation with these chances. Priorities and GPA are set aside.
+- **Hungarian method with MacLean costs**: finds the allocation with the lowest total cost over all students, where choice 1 costs 1, choice 2 costs 3, choice 3 costs 7, choice 4 costs 15, choice 5 costs 31 and any other place 94 (MacLean costs). A student can be placed at a place they did not choose. Of allocations with the same total cost, it takes the one that gives students higher choices, and the lottery decides any tie left. Priorities and GPA are set aside.
+- **Rank-maximal matching**: places as many students as possible at their first choice, then as many as possible at their second choice, and so on. It can leave a student without a place whom another allocation would place. Priorities and GPA are set aside; the lottery chooses among equally good allocations.
+
+**Priority** (deferred acceptance, super-stable matching and the Boston mechanism)
 
 - **Priority always comes first**: at the place of their priority, a priority student comes before every student without priority, whatever the GPA. A higher level comes before a lower one.
 - **Priority adds points to the GPA**: at the place of their priority, each level above 1 adds the chosen number of GPA points. 0 means GPA alone.
 
 **Priority reasons** lists the reasons in use and how many students hold each; a reason can also be added in advance. Each student's level is set in that student's priority.
 
-**Ranking criteria**: students are compared by GPA first; equal values are decided by the next criterion, and remaining ties by the lottery. Any numeric column of the students file can be added as a criterion, with higher or lower values better.
+**Ranking criteria** (the methods that use the places' orders, and GPA order): students are compared by GPA first; equal values are decided by the next criterion, and remaining ties by the lottery. Any numeric column of the students file can be added as a criterion, with higher or lower values better.
 
 **Use only each student's first choices** limits the number of choices used in the first round. Later rounds use every choice.
 
-**Lottery for ties**: students who are still equal are ordered by a lottery. The same lottery number gives the same result every time, and a student's draw depends only on their ID. **New lottery** draws a new number.
+**Lottery**: students who are still equal are ordered by a lottery, and some methods use it for more, as their description says. The same lottery number gives the same result every time, and a student's draw depends only on their ID. **New lottery** draws a new number.
 
 Every change to the settings is kept in the record of changes.
 
@@ -95,9 +109,11 @@ Every change to the settings is kept in the record of changes.
 
 1. Click **Run allocation**. The page shows how many students were placed, how many received their first choice or one of their first three choices, how many priority students are at the place of their priority, and how many were passed over by a student ranked below them or lost a place to a lower GPA. The charts show which choice students received and the seats filled at each place.
 2. Select a student in the results to see why they have their place.
-3. **Compare both methods** applies both methods to the same students, seats, priorities and lottery, without changing anything.
+3. **Compare methods** applies all 8 methods to the same students, seats, priorities and lottery, without changing anything. A dash marks super-stable matching when no such allocation exists.
 4. **Run again** after changing students, places or settings, or **Discard this round**.
 5. Click **Confirm round 1**. A confirmed round stays fixed.
+
+![Comparing the methods](images/en_26_compare.png)
 
 When students are waiting for a place (late students, withdrawals, or students without a seat), the page offers **Place the waiting students in round 2**. A new round places them in the seats left; confirmed places stay as they are.
 

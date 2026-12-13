@@ -7,7 +7,7 @@ A desktop program that allocates students to training hospitals or research proj
 ## What it does
 
 - Reads the students and places from one Excel workbook or two CSV/Excel files, and checks them.
-- Allocates by **deferred acceptance**, in which each place orders students by priority and then GPA, or by **GPA order**, in which students choose one at a time in order of GPA.
+- Allocates by any of the 8 methods compared in the article below, chosen from a list: **deferred acceptance** (the default), **super-stable matching** and the **Boston mechanism**, in which each place orders students by priority and then GPA; **GPA order**, in which students choose one at a time in order of GPA; and **random serial dictatorship**, **probabilistic serial**, the **Hungarian method with MacLean costs** and **rank-maximal matching**, which use only the students' choices and a lottery. **Compare methods** shows the outcomes of all 8 on the same data.
 - Handles priority students (health condition, disability, transport and other reasons) with a level for each student, extra ranking criteria after GPA, a limit on the number of choices, and a lottery for ties.
 - Works in rounds. A confirmed round stays fixed, and late students and students without a place are placed in later rounds in the seats left.
 - Moves or swaps students by hand, with a stated reason, and shows who each change affects.
@@ -61,7 +61,7 @@ Other column names in English or Arabic, such as `ID`, `المعدل` or `الر
 
 The allocation methods are described and compared in:
 
-Alharbi MKM. Placement Priority Versus Grade Point Average in the Allocation of Students to Hospitals and Research Projects: Simulation Study.
+Alharbi MKM, Al-Otaibi SSMA. Placement Priority Versus Grade Point Average in the Allocation of Students to Hospitals and Research Projects: Simulation Study.
 
 ## Licence
 

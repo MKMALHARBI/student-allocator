@@ -1,6 +1,6 @@
 # Student Placement Allocator: user manual
 
-Version 2.2 · [دليل المستخدم بالعربية](manual_ar.md)
+Version 2.2 · AI-generated manual · [دليل المستخدم بالعربية](manual_ar.md)
 
 The program allocates students to training hospitals or research projects. It works offline: the students' data stays on the computer and is sent nowhere. The pages on the left of the window follow the order of the work.
 

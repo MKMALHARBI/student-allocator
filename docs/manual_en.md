@@ -1,8 +1,10 @@
 # Student Placement Allocator: user manual
 
-[دليل المستخدم بالعربية](manual_ar.md)
+Version 2.2 · [دليل المستخدم بالعربية](manual_ar.md)
 
-The program allocates students to training hospitals or research projects. It works offline: the students' data stays on the computer and is sent nowhere. The pages on the left follow the order of the work, from loading the files to the letters for students.
+The program allocates students to training hospitals or research projects. It works offline: the students' data stays on the computer and is sent nowhere. The pages on the left of the window follow the order of the work.
+
+![The eight pages of the program in the order of the work](images/en_fig_steps.png)
 
 **Contents**
 
@@ -22,7 +24,20 @@ The program allocates students to training hospitals or research projects. It wo
 
 On Windows, double-click `StudentAllocator.exe`. The first time, Windows may show "Windows protected your PC", because the file is not signed: click **More info**, then **Run anyway**. On Linux, allow the file to run (`chmod +x StudentAllocator-linux`) and open it.
 
-The buttons at the bottom of the left side switch between English and Arabic (**عربي** / **English**) and between the light and dark themes. **File format** shows how the files are laid out. **New**, **Open** and **Save** at the top work on a whole allocation (section 11).
+The left side of the window holds **New**, **Open** and **Save**, which work on a whole allocation (section 11), and the eight pages. A page opens once it has something to work on: Students, Places and Settings after the files are loaded, Timetable and Lists and letters after the first round is run.
+
+**Program settings**, at the bottom of the left side, holds the settings of the program itself:
+
+| Setting | Choices |
+|---|---|
+| Language | English, العربية, বাংলা, 简体中文, Français, Deutsch, हिन्दी, Bahasa Indonesia, Italiano, 日本語, 한국어, Bahasa Melayu, فارسی, Português, Русский, Español, Türkçe, اردو |
+| Appearance | Light, Dark, Same as the system |
+| Size | 90 %, 100 %, 110 % or 125 %; applies at the next start |
+| PDF paper size | A4 or Letter |
+| Folder for saved files | The folder in which the program offers to save files |
+| Open the last allocation at start | On or off |
+
+**File format**, below it, shows how the two files are laid out.
 
 ## 2. Files
 
@@ -30,135 +45,215 @@ The buttons at the bottom of the left side switch between English and Arabic (**
 
 Load one Excel workbook with a students sheet and a places sheet, or two separate CSV or Excel files. Drag a file onto a box, or click the box to choose it. Accepted files are `.xlsx`, `.xlsm` and `.csv` (comma, semicolon or tab separated); save old `.xls` files as `.xlsx` first.
 
-- **Try with example data** loads 80 students and 5 hospitals to try the program.
+- **Try with example data** loads 80 students and 5 hospitals.
 - **Save templates** writes an Excel template with instructions and two CSV templates, ready to fill.
-- **Open a saved allocation** opens an `.allocation` file.
+- **Recent allocations** lists the allocations opened or saved last; click one to open it.
 
-**The students file** has one row per student: `student_id`, `gpa`, and the choices `choice_1`, `choice_2`, … in order, with as many choice columns as needed. `name`, `priority_place`, `priority_reason` and `priority_note` are optional, and any other numeric column (for example `entry_exam`) can be used as an extra ranking criterion. **The places file** has one row per place: `place` and `seats`. Place names in the students file must be written exactly as in the places file.
+### The two files
 
-Other column names in English or Arabic are recognised too, such as `ID`, `Student name`, `المعدل`, `Choice 1` or `الرغبة الأولى`. When a column is not found, the program asks you to match it:
+The first row of each file holds the column names.
+
+| Students file | Required | Meaning |
+|---|---|---|
+| `student_id` | Yes | Unique number or code |
+| `name` | Optional | Shown in the results |
+| `gpa` | Yes | Grade point average; higher is better |
+| `choice_1`, `choice_2`, … | Yes | The student's choices in order, one column each; unused cells stay empty |
+| `priority_place` | Optional | The student's priority place: one of the student's choices, usually the first |
+| `priority_reason` | Optional | The reason for the priority, for example a health condition, a disability or transport |
+| `priority_level` | Optional | The level of the priority, 2 to 9; a higher level comes first, and an empty cell means 2 |
+| `priority_note` | Optional | A note, for example the supporting document |
+| any other numeric column | Optional | Can be a ranking criterion after GPA, for example `entry_exam` |
+
+| Places file | Required | Meaning |
+|---|---|---|
+| `place` | Yes | Hospital, project or site |
+| `seats` | Yes | Number of students the place can take |
+
+Place names in the students file are written as in the places file; capital and small letters count as the same. Other column names in English or Arabic are recognised too, such as `ID`, `Student name`, `المعدل`, `Choice 1` or `الرغبة الأولى`. When a required column is not found, the program opens the window in which each item is matched to a column of the file; **Match student columns** and **Match place columns** open it again.
 
 ![Matching columns](images/en_28_mapping.png)
 
-The program then checks the files. Problems that must be fixed (an empty ID, a repeated ID, a GPA that is not a number, a choice that is not in the places table) are listed with their row, and the files are loaded only when there are none. Warnings, such as a priority place that is not among the student's choices or fewer seats than students, are listed for you to read. Click **Use these files** to load them.
+### The check
+
+The program checks the files as soon as they are chosen. Problems are listed with their row, and the files are loaded once none is left: an empty or repeated ID, a GPA that is not a number, a choice or a priority place that is not in the places table, a place chosen twice by one student, a priority place that is not among the student's choices, a priority level that is not a whole number up to 9, seats that are not a whole number, a place listed twice. Warnings, such as fewer seats than students, a student with no choices or a GPA above 5, are listed to read and leave the files usable.
+
+![Problems found in a file](images/en_14_files_errors.png)
+
+Files without problems are loaded at once into an empty allocation, and the page then shows the current allocation.
 
 ![Files loaded](images/en_02_files_loaded.png)
 
-After a file is loaded, a new file can **replace** all students and places, or **add** to them: students with a new ID, and the choices of students who had none.
+When the allocation already holds students, a new file is checked and then used in one of two ways:
+
+- **Add to the current students** adds the students with a new ID, the places they need, and the choices of students who had none. Students already in the allocation stay as they are.
+- **Replace all students and places** starts again from the new files. With a students file alone the button reads **Replace all students**. Once a round is confirmed, a file can only add students.
 
 ## 3. Students
 
 ![Students page](images/en_03_students.png)
 
-Find a student by ID, name or priority reason. The buttons above the table show groups of students: all, with a priority, late, without a place, withdrawn, changed by hand, passed over, and lost a place to a lower GPA. Select a student, then:
+Find a student by ID, name or priority reason. The list beside the search box shows one group of students: all, with a priority, late, without a place, withdrawn, changed by hand, passed over, or lost a place to a lower GPA.
 
-- **Edit student** corrects the name, GPA, choices and other columns. The ID stays fixed once the student has taken part in an allocation.
-- **Priority** gives the student a priority: the place, the reason, the level and a note such as the document it rests on. A higher level comes first. The priority place must be among the student's choices.
-- **Withdraw** records a withdrawal, with an optional reason; the student's seat becomes free for the next round. **Undo withdrawal** brings the student back.
-- **Add student** adds one student, and **Add students from a file** adds several.
+- **Add student** adds one student. Several students are added from a file on the Files page.
+- **Edit** opens the student's details: the name, the GPA, the other numeric columns, the choices in order and the priority.
+- **Withdraw** records a withdrawal with an optional reason; the student's seat becomes free for the next round. **Undo withdrawal** brings the student back.
+- **Delete** removes a student who has taken part in no confirmed round; a student in a confirmed round is withdrawn instead.
 
-![Giving a priority](images/en_24_priority.png)
+![The details of a student, with a priority](images/en_24_priority.png)
+
+**This student has a priority** opens the four fields of the priority: the place, which is one of the student's choices; the reason; the level, where a higher level comes first; and a note, such as the document the priority rests on. The reasons already in use are offered in the list, and a new reason can be typed.
+
+The ID stays fixed once the student has taken part in an allocation. A student who holds a confirmed place keeps the ID, the GPA, the choices and the priority as they were when the place was given.
 
 ## 4. Places
 
 ![Places page](images/en_04_places.png)
 
-The hospitals or projects and the number of students each can take. **Add place** adds a place, and **Edit place** renames it or changes its seats; a new name is applied everywhere, including earlier rounds. Once students hold confirmed places at a place, its seats cannot go below their number. The table also shows how many students chose each place first, and marks places chosen first by more students than they have seats.
+The hospitals or projects and the number of students each can take. **Add place** adds a place; **Edit** renames it or changes its seats, and a new name is applied everywhere, including earlier rounds; **Delete** removes it, together with its place in the students' choices. Once students hold confirmed places at a place, its seats stay at their number or more, and the place cannot be deleted.
+
+The table also shows how many students chose each place first, how many hold a priority there, how many are placed and how many seats are free. A number in colour in **First choice of** marks a place chosen first by more students than it has seats.
 
 ## 5. Settings
 
 ![Settings page](images/en_05_settings.png)
 
-**Allocation method**: choose a method from the list; deferred acceptance is the default. The methods are grouped by the information they use. The line under the list names the settings the chosen method uses, and the settings it does not use are switched off.
+### Allocation method
 
-*Use the places' orders*
+Choose a method from the list; deferred acceptance is the default. The list groups the methods by the information they use, and the settings that the chosen method does not use are switched off.
 
-- **Deferred acceptance**: each place orders students by priority, then GPA. Students apply to their choices in order; a place keeps the best applicants it can seat. No student is left wanting a place that took a student ranked below them there, and no student gains by ranking places untruthfully when the number of choices is unlimited.
-- **Super-stable matching**: as in deferred acceptance, each place orders students by priority, then GPA, but students equal on every criterion stay equal: no lottery breaks their tie. No student is left wanting a place that took a student ranked below or equal to them there. Such an allocation may not exist; the program then says so.
-- **Boston mechanism**: each place orders students by priority, then GPA. In step 1, each place takes, in its order, the students who chose it first; in step 2, students not yet placed apply to their second choice, which takes them only into the seats it still has; and so on. Places become final at each step, so a student can be passed over by a student ranked below them who chose the place higher, and a student can gain by ranking places untruthfully.
+| Group in the list | Method | How it allocates |
+|---|---|---|
+| Use the places' orders | **Deferred acceptance** | Each place orders students by priority, then GPA. Students apply to their choices in order, and a place keeps the best applicants it can seat. No student is left wanting a place that took a student ranked below them there. |
+| | **Super-stable matching** | As deferred acceptance, but students equal on every criterion stay equal: no lottery breaks their tie. Such an allocation may not exist; the program then says so. |
+| | **Boston mechanism** | Each place first takes, in its order, the students who chose it first; students not yet placed then apply to their second choice, which takes them into the seats it still has; and so on. Places become final at each step, so a student can be passed over by a student ranked below them who chose the place higher. |
+| GPA order at every place | **GPA order** | Students choose one at a time in order of GPA, then any extra criteria; each takes their highest choice that still has a seat. Priorities are set aside. |
+| Ignore the places' orders | **Random serial dictatorship** | Students choose one at a time in an order drawn by lottery; each takes their highest choice that still has a seat. |
+| | **Probabilistic serial** | All students take shares of their highest choice that still has seats, at the same speed, until its seats run out. A student's shares are their chances of each place, and the lottery draws one allocation with these chances. |
+| | **Hungarian method with MacLean costs** | Finds the allocation with the lowest total cost over all students: choices 1 to 5 cost 1, 3, 7, 15 and 31, and any other place 94. A student can be placed outside their choices. |
+| | **Rank-maximal matching** | Places as many students as possible at their first choice, then as many as possible at their second choice, and so on. It can leave a student without a place whom another allocation would place. |
 
-*GPA order at every place*
+| Method | Priority | Ranking criteria | Lottery |
+|---|---|---|---|
+| Deferred acceptance | Used | Used | Orders students who are still equal |
+| Super-stable matching | Used | Used | Not used |
+| Boston mechanism | Used | Used | Orders students who are still equal |
+| GPA order | Set aside | Used | Orders students who are still equal |
+| Random serial dictatorship | Set aside | Set aside | Draws the order of the students |
+| Probabilistic serial | Set aside | Set aside | Draws the allocation from the students' chances |
+| Hungarian method with MacLean costs | Set aside | Set aside | Decides between allocations of the same cost |
+| Rank-maximal matching | Set aside | Set aside | Chooses among equally good allocations |
 
-- **GPA order**: students choose one at a time in order of GPA (then any extra criteria); each takes their highest choice that still has a seat. Priorities are set aside. No student loses a place to a student with a lower GPA.
+### Priority
 
-*Ignore the places' orders*
+- **Priority always comes first**: at the place of their priority, a priority student comes before every student without a priority, whatever the GPA. A higher level comes before a lower one.
+- **Priority adds points to the GPA**: at the place of their priority, a level 2 student gains the chosen number of GPA points, a level 3 student twice that number, and so on. 0 means GPA alone.
 
-- **Random serial dictatorship**: students choose one at a time in an order drawn by lottery; each takes their highest choice that still has a seat. Priorities and GPA are set aside. No student gains by ranking places untruthfully when the number of choices is unlimited.
-- **Probabilistic serial**: each student receives shares of their choices in order: all students take shares of their highest choice that still has seats, at the same speed, until its seats run out. A student's shares are their chances of each place, and the lottery draws one allocation with these chances. Priorities and GPA are set aside.
-- **Hungarian method with MacLean costs**: finds the allocation with the lowest total cost over all students, where choice 1 costs 1, choice 2 costs 3, choice 3 costs 7, choice 4 costs 15, choice 5 costs 31 and any other place 94 (MacLean costs). A student can be placed at a place they did not choose. Of allocations with the same total cost, it takes the one that gives students higher choices, and the lottery decides any tie left. Priorities and GPA are set aside.
-- **Rank-maximal matching**: places as many students as possible at their first choice, then as many as possible at their second choice, and so on. It can leave a student without a place whom another allocation would place. Priorities and GPA are set aside; the lottery chooses among equally good allocations.
+**Priority reasons** lists the reasons in use and the number of students who hold each; **show** opens these students on the Students page. **Add reason** adds a reason in advance.
 
-**Priority** (deferred acceptance, super-stable matching and the Boston mechanism)
+### Ranking criteria
 
-- **Priority always comes first**: at the place of their priority, a priority student comes before every student without priority, whatever the GPA. A higher level comes before a lower one.
-- **Priority adds points to the GPA**: at the place of their priority, each level above 1 adds the chosen number of GPA points. 0 means GPA alone.
+Students are compared by GPA first; equal values are decided by the next criterion, and students still equal by the lottery. Any numeric column of the students file can be added as a criterion, with higher or lower values better.
 
-**Priority reasons** lists the reasons in use and how many students hold each; a reason can also be added in advance. Each student's level is set in that student's priority.
+### Use only each student's first choices
 
-**Ranking criteria** (the methods that use the places' orders, and GPA order): students are compared by GPA first; equal values are decided by the next criterion, and remaining ties by the lottery. Any numeric column of the students file can be added as a criterion, with higher or lower values better.
+Limits the number of choices used in the first round. Later rounds use every choice.
 
-**Use only each student's first choices** limits the number of choices used in the first round. Later rounds use every choice.
+### Lottery
 
-**Lottery**: students who are still equal are ordered by a lottery, and some methods use it for more, as their description says. The same lottery number gives the same result every time, and a student's draw depends only on their ID. **New lottery** draws a new number.
+The same lottery number gives the same result every time, and a student's draw depends only on their ID. **New lottery** draws a new number.
 
-Every change to the settings is kept in the record of changes.
+### Compare methods
+
+**Compare methods** applies all 8 methods to the same students and seats, those not fixed by a confirmed round, with the same priorities and lottery, and changes nothing. The method chosen on the page is in bold, and a dash marks super-stable matching when no such allocation exists.
+
+![Comparing the methods](images/en_26_compare.png)
+
+| Measure | What it counts |
+|---|---|
+| Placed | Students with a place |
+| First choice | Students placed at their first choice |
+| One of the first 3 choices | Students placed at their first, second or third choice |
+| Average choice received | The mean position of the place received in the student's choices; a student with no place, or placed outside the choices used, counts as one below the last choice |
+| Priority students at their place | Priority students placed at the place of their priority |
+| Passed over by a student ranked below them | Students who want a place that took a student ranked below them there |
+| Lost a place to a lower GPA | Students who want a place that took a student with a lower GPA |
+| Without a place | Students left with no place |
+| Placed outside their choices | Students placed at a place they did not choose |
+
+Every change to the settings is kept in the record of changes. After a round is confirmed, the settings apply to the next round.
 
 ## 6. Allocation
 
 ![Allocation page](images/en_07_alloc_round1.png)
 
-1. Click **Run allocation**. The page shows how many students were placed, how many received their first choice or one of their first three choices, how many priority students are at the place of their priority, and how many were passed over by a student ranked below them or lost a place to a lower GPA. The charts show which choice students received and the seats filled at each place.
-2. Select a student in the results to see why they have their place.
-3. **Compare methods** applies all 8 methods to the same students, seats, priorities and lottery, without changing anything. A dash marks super-stable matching when no such allocation exists.
-4. **Run again** after changing students, places or settings, or **Discard this round**.
-5. Click **Confirm round 1**. A confirmed round stays fixed.
+1. Click **Run allocation**. When a method takes longer than a moment, a small window shows its name and the time; **Stop** ends the run and leaves the allocation as it was.
+2. Read the result. The six figures at the top are measures of the table in section 5, and the charts show which choice students received and the seats filled at each place.
+3. **Run again** after changing students, places or settings, or **Discard this round**.
+4. Click **Confirm round 1**. A confirmed round stays fixed.
 
-![Comparing the methods](images/en_26_compare.png)
+![The window shown while a method works](images/en_29_run.png)
 
-When students are waiting for a place (late students, withdrawals, or students without a seat), the page offers **Place the waiting students in round 2**. A new round places them in the seats left; confirmed places stay as they are.
+### Why this result
+
+Select a student in the table to read why they have their place: the place and the choice received, each place they ranked higher, and the student who came before them there and by what. **Letter (PDF)** saves the letter of the selected student.
+
+![Why a student has their place](images/en_07c_alloc_why.png)
+
+### Later rounds
+
+When students are waiting for a place (late students, students restored after a withdrawal, or students left without a seat), the page offers **Place the waiting students in round 2**. The new round places them in the free seats; confirmed places stay as they are.
+
+![Rounds on the example data](images/en_fig_rounds.png)
 
 ![Students waiting](images/en_08_alloc_waiting.png)
 
-**Changes by hand.** Once every round is confirmed, select a student and click **Change place…**. The student can be moved to a free seat or swapped with another student, with a stated reason. Before the change is applied, the program shows what it does, including any students who would be passed over.
+### Changes by hand
+
+Once every round is confirmed, select a student and click **Change place…**. The student can be moved to a free seat or swapped with another student, with a stated reason. Before the change is applied, the window shows what it does, including the students who would be passed over.
 
 ![Moving a student](images/en_20_change_move.png)
 
 ![Swapping two students](images/en_21_change_swap.png)
 
+![Every round confirmed](images/en_10_alloc_confirmed.png)
+
 ## 7. Timetable
+
+When a place cannot take all its students at the same time, they are split into shifts that share the working hours of the training day. Each student trains in their shift on the training day every week of the training period.
+
+![Shifts on the example data](images/en_fig_shifts.png)
 
 ![Timetable page](images/en_11b_timetable.png)
 
-When a place cannot take all its students at the same time, they are split into shifts that share the working hours of the training day; two shifts in an 8-hour day are 4 hours each. Each student trains in their shift on the training day every week of the training period.
-
-1. **Training period**: set the start and end dates. The number of weeks follows from the dates and can be changed, for example for a break. The period is printed below the timetable.
+1. **Training period**: set the start and end dates. The number of weeks follows from the dates and can be changed, for example for a break.
 2. **Shifts at each place**: enter how many students the place takes at a time, its working hours and its training day. The number of shifts follows from the number at a time, and the working hours are divided equally between the shifts. The place's students are split evenly across the shifts in order of ID.
 3. **Students by shift**: a student can be moved to another shift. **Split again evenly** returns to the even split. Students placed later join the shift with the fewest students.
 
-**Save timetable (PDF)** gives one page per place, and **Save timetable (Excel)** one sheet per place.
+**Save timetable (PDF)** gives one page per place, and **Save timetable (Excel)** one sheet per place, each with the training day, the working hours and the training period. The page names the places that hold students and have no training day yet.
 
 ## 8. Lists and letters
 
 ![Lists and letters page](images/en_11_export.png)
 
-- **Full results (Excel)**: every student with their place, choice, round, priority and the reason for their result; a sheet for each place; a summary; and the record of changes. For the coordinator.
-- **Lists for places (PDF)**: one page per hospital or project with the IDs and names of its students, to send to each place.
-- **Letters for students (PDF)**: one page per student with their place and the reasons, naming no other student.
-- **Results table (CSV)**: the full results as a plain table for other programs.
-- **Training timetable (PDF or Excel)**, as set up on the Timetable page.
+| File | Contents | For |
+|---|---|---|
+| **Full results (Excel)** | Every student with their place, choice, round, priority and the reason for their result; a summary; a sheet for each place; the record of changes | The coordinator |
+| **Lists for places (PDF)** | One page per hospital or project with the IDs and names of its students | Each place |
+| **Letters for students (PDF)** | One page per student with their place and the reasons, naming no other student | Each student |
 
-When the last round is not yet confirmed, the files show it as it stands.
+The training timetable is saved on the Timetable page, and the letter of one student on the Allocation page. While the last round is not confirmed, the files show it as it stands and the page says so.
 
 ## 9. Record of changes
 
 ![Record of changes](images/en_12_record.png)
 
-Every change is listed with its time and reason: files loaded, students added, edited or withdrawn, priorities, places, settings, rounds run and confirmed, changes by hand, and changes to the timetable. The record is saved with the allocation and included in the Excel results.
+Every change is listed with its time and reason: files loaded, students added, edited, withdrawn or deleted, priorities, places, settings, rounds run, discarded and confirmed, changes by hand, and changes to the timetable. The search box finds entries by any word. The record is saved with the allocation and included in the Excel results.
 
 ## 10. Late students
 
-Students who submit after a round is confirmed are added from a file (**Add students from a file**, or a new file on the Files page) or one by one (**Add student**). A file can hold new students and the choices of students who had none. They are marked late and placed in the next round, in the seats left; confirmed places stay as they are. On the timetable, each joins the shift with the fewest students at their place. Students without a place for another reason, such as a student restored after a withdrawal or taken out of a place by hand, are placed in the same way.
+Students who submit after a round is confirmed are added from a file on the Files page (**Add to the current students**) or one by one on the Students page (**Add student**). A file can hold new students and the choices of students who had none. They are marked late and placed in the next round, in the free seats; confirmed places stay as they are. On the timetable, each joins the shift with the fewest students at their place. Students without a place for another reason, such as a student restored after a withdrawal or taken out of a place by hand, are placed in the same way.
 
 ## 11. Saving and opening an allocation
 
-**Save** writes the whole allocation (students, places, settings, rounds, the timetable and the record of changes) to one `.allocation` file, and **Open** reads it back. **New** starts an empty allocation. When the program is closed with unsaved changes, it asks whether to save them first.
+**Save** writes the whole allocation (students, places, settings, rounds, the timetable and the record of changes) to one `.allocation` file, and **Open** reads it back; a saved allocation dropped on the Files page opens too. **New** starts an empty allocation. Ctrl+S saves, Ctrl+Shift+S saves under another name, Ctrl+O opens and Ctrl+N starts a new allocation. When the program is closed with unsaved changes, it asks whether to save them first.

@@ -1,18 +1,21 @@
 # Student Placement Allocator
 
-A desktop program that allocates students to training hospitals or research projects. It works offline, in English and Arabic, on Windows and Linux. All data stays on the computer.
+A desktop program that allocates students to training hospitals or research projects. It works offline, in English, Arabic and 16 other languages, on Windows and Linux. All data stays on the computer.
 
 <p align="center"><img src="docs/images/en_07_alloc_round1.png" width="800" alt="The Allocation page after the first round"></p>
 
 ## What it does
 
+<p align="center"><img src="docs/images/en_fig_steps.png" width="800" alt="The eight pages of the program in the order of the work"></p>
+
 - Reads the students and places from one Excel workbook or two CSV/Excel files, and checks them.
 - Allocates by any of the 8 methods compared in the article below, chosen from a list: **deferred acceptance** (the default), **super-stable matching** and the **Boston mechanism**, in which each place orders students by priority and then GPA; **GPA order**, in which students choose one at a time in order of GPA; and **random serial dictatorship**, **probabilistic serial**, the **Hungarian method with MacLean costs** and **rank-maximal matching**, which use only the students' choices and a lottery. **Compare methods** shows the outcomes of all 8 on the same data.
-- Handles priority students (health condition, disability, transport and other reasons) with a level for each student, extra ranking criteria after GPA, a limit on the number of choices, and a lottery for ties.
+- Handles priority students (for reasons such as a health condition, a disability or transport) with a level for each student, extra ranking criteria after GPA, a limit on the number of choices, and a lottery for ties.
+- Runs each method in a second process: the window stays in use, and a long run can be stopped.
 - Works in rounds. A confirmed round stays fixed, and late students and students without a place are placed in later rounds in the seats left.
 - Moves or swaps students by hand, with a stated reason, and shows who each change affects.
 - Splits each place's students into shifts that share the working hours of the training day.
-- Saves the full results (Excel or CSV), a list for each place (PDF), a letter for each student (PDF), the training timetable (PDF or Excel), and a record of every change.
+- Saves the full results (Excel), a list for each place (PDF), a letter for each student (PDF), the training timetable (PDF or Excel), and a record of every change.
 
 ## Download
 
@@ -30,8 +33,8 @@ The program is one file and needs no installation.
 
 ## Manuals
 
-- [User manual (English)](docs/manual_en.md)
-- [دليل المستخدم (العربية)](docs/manual_ar.md)
+- User manual (English): [web page](docs/manual_en.md) · [PDF](docs/manual_en.pdf)
+- دليل المستخدم (العربية): [صفحة](docs/manual_ar.md) · [PDF](docs/manual_ar.pdf)
 
 ## Example files
 
@@ -45,8 +48,9 @@ The [examples](examples) folder holds an Excel template with instructions, CSV t
 | `name` | no | The student's name |
 | `gpa` | yes | Grade point average; higher is better |
 | `choice_1`, `choice_2`, … | yes | The student's choices in order |
-| `priority_place` | no | The place where the student holds a priority |
+| `priority_place` | no | The place where the student holds a priority: one of the student's choices |
 | `priority_reason` | no | Why the student holds the priority |
+| `priority_level` | no | The level of the priority, 2 to 9; a higher level comes first, and an empty cell means 2 |
 | `priority_note` | no | A note on the priority, such as the document it rests on |
 | any numeric column | no | An extra ranking criterion after GPA, e.g. `entry_exam` |
 
@@ -55,7 +59,7 @@ The [examples](examples) folder holds an Excel template with instructions, CSV t
 | `place` | yes | The name of the hospital, project or site |
 | `seats` | yes | The number of students the place can take |
 
-Other column names in English or Arabic, such as `ID`, `المعدل` or `الرغبة الأولى`, are recognised too, and any column can be matched by hand. Place names in the students file must match the places file exactly.
+Other column names in English or Arabic, such as `ID`, `المعدل` or `الرغبة الأولى`, are recognised too, and any column can be matched by hand. Place names in the students file are written as in the places file.
 
 ## Article
 

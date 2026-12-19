@@ -1,259 +1,471 @@
-# Student Placement Allocator: user manual
+# Student Placement Allocator
 
-Version 2.2 · AI-generated manual · [دليل المستخدم بالعربية](manual_ar.md)
+<p><strong>User manual</strong> · Version 2.2.0 · Windows edition · <a href="manual_en.pdf">PDF</a></p>
+<p align="center"><img src="images/placements.svg" width="500" alt="Student Placement Allocator"></p>
 
-The program allocates students to training hospitals or research projects. It works offline: the students' data stays on the computer and is sent nowhere. The pages on the left of the window follow the order of the work.
+<a name="contents"></a>
 
-![The eight pages of the program in the order of the work](images/en_fig_steps.png)
+## Contents
 
-**Contents**
+<a href="#windows">1 · Installing and opening the program</a><br>
+<a href="#workflow">2 · Quick start</a><br>
+<p><b>3 · Operating tasks</b></p>
+<a href="#places_file">3.1 · Prepare the places file</a><br>
+<a href="#students_file">3.2 · Prepare the students file</a><br>
+<a href="#load">3.3 · Load the files</a><br>
+<a href="#columns">3.4 · Match unrecognised columns</a><br>
+<a href="#student">3.5 · Correct a student’s details</a><br>
+<a href="#priority">3.6 · Set a student’s priority level</a><br>
+<a href="#withdrawal">3.7 · Record or undo a withdrawal</a><br>
+<a href="#seats">3.8 · Check and change seat numbers</a><br>
+<a href="#method">3.9 · Choose a method and priority rule</a><br>
+<a href="#ranking">3.10 · Set ranking and lottery options</a><br>
+<a href="#run">3.11 · Run the first round</a><br>
+<a href="#results">3.12 · Check an individual result</a><br>
+<a href="#confirm">3.13 · Confirm the round</a><br>
+<a href="#late">3.14 · Place late students</a><br>
+<a href="#move">3.15 · Move a student to a free seat</a><br>
+<a href="#swap">3.16 · Swap two students’ places</a><br>
+<a href="#hours">3.17 · Set training days and hours</a><br>
+<a href="#shifts">3.18 · Adjust shifts and save the timetable</a><br>
+<a href="#timetable">3.19 · Read the printed timetable</a><br>
+<a href="#letters">3.20 · Export results and print letters</a><br>
+<a href="#record">3.21 · Find a change</a><br>
+<a href="#project">3.22 · Save and reopen a project</a><br>
+<a href="#language">3.23 · Switch the interface language</a><br>
+<a href="#methods">4 · Eight allocation methods</a><br>
+<a href="#file_errors">5.1 · Troubleshooting files</a><br>
+<a href="#errors">5.2 · Troubleshooting allocations</a><br>
+<a href="#terms">6 · Glossary</a><br>
 
-1. [Starting the program](#1-starting-the-program)
-2. [Files](#2-files)
-3. [Students](#3-students)
-4. [Places](#4-places)
-5. [Settings](#5-settings)
-6. [Allocation](#6-allocation)
-7. [Timetable](#7-timetable)
-8. [Lists and letters](#8-lists-and-letters)
-9. [Record of changes](#9-record-of-changes)
-10. [Late students](#10-late-students)
-11. [Saving and opening an allocation](#11-saving-and-opening-an-allocation)
+<a name="windows"></a>
 
-## 1. Starting the program
+## 1 · Installing and opening the program
 
-On Windows, double-click `StudentAllocator.exe`. The first time, Windows may show "Windows protected your PC", because the file is not signed: click **More info**, then **Run anyway**. On Linux, allow the file to run (`chmod +x StudentAllocator-linux`) and open it.
+<p><b>Windows 10 or 11 · 64-bit</b><br>Download <code dir="ltr">StudentAllocator.exe</code> from the <a href="https://github.com/MKMALHARBI/student-allocator/releases/latest">latest release</a>. No installation is required.</p>
 
-The left side of the window holds **New**, **Open** and **Save**, which work on a whole allocation (section 11), and the eight pages. A page opens once it has something to work on: Students, Places and Settings after the files are loaded, Timetable and Lists and letters after the first round is run.
+1. Double-click `StudentAllocator.exe` to open **Files**.
+2. Select **Try with example data** to load 80 students and five places.
+3. Select **New** and, if prompted, **Don't save** to clear the example.
 
-**Program settings**, at the bottom of the left side, holds the settings of the program itself:
+<p align="center"><img src="images/en_windows.png" width="760" alt="Installing and opening the program"></p>
 
-| Setting | Choices |
-|---|---|
-| Language | English, العربية, বাংলা, 简体中文, Français, Deutsch, हिन्दी, Bahasa Indonesia, Italiano, 日本語, 한국어, Bahasa Melayu, فارسی, Português, Русский, Español, Türkçe, اردو |
-| Appearance | Light, Dark, Same as the system |
-| Size | 90 %, 100 %, 110 % or 125 %; applies at the next start |
-| PDF paper size | A4 or Letter |
-| Folder for saved files | The folder in which the program offers to save files |
-| Open the last allocation at start | On or off |
+[Contents](#contents)
 
-**File format**, below it, shows how the two files are laid out.
+<a name="workflow"></a>
 
-## 2. Files
+## 2 · Quick start
 
-![Files page](images/en_01_files_empty.png)
+1. Load your workbook or both CSV files in **Files**.
+2. Check choices and priority levels in **Students**.
+3. Verify the seat counts in **Places**.
+4. Choose an allocation method in **Settings**.
+5. In **Allocation**, select **Run allocation**, check the results and select **Confirm round 1**.
+6. Set dates, days and shifts in **Timetable** and save the timetable.
+7. Export from **Lists and letters** and select **Save** to keep the project.
 
-Load one Excel workbook with a students sheet and a places sheet, or two separate CSV or Excel files. Drag a file onto a box, or click the box to choose it. Accepted files are `.xlsx`, `.xlsm` and `.csv` (comma, semicolon or tab separated); save old `.xls` files as `.xlsx` first.
+<p align="center"><img src="images/en_workflow.png" width="760" alt="Quick start"></p>
 
-- **Try with example data** loads 80 students and 5 hospitals.
-- **Save templates** writes an Excel template with instructions and two CSV templates, ready to fill.
-- **Recent allocations** lists the allocations opened or saved last; click one to open it.
+[Contents](#contents)
 
-### The two files
+## 3 · Operating tasks
 
-The first row of each file holds the column names.
+<a name="places_file"></a>
 
-| Students file | Required | Meaning |
-|---|---|---|
-| `student_id` | Yes | Unique number or code |
-| `name` | Optional | Shown in the results |
-| `gpa` | Yes | Grade point average; higher is better |
-| `choice_1`, `choice_2`, … | Yes | The student's choices in order, one column each; unused cells stay empty |
-| `priority_place` | Optional | The student's priority place: one of the student's choices, usually the first |
-| `priority_reason` | Optional | The reason for the priority, for example a health condition, a disability or transport |
-| `priority_level` | Optional | The level of the priority, 2 to 9; a higher level comes first, and an empty cell means 2 |
-| `priority_note` | Optional | A note, for example the supporting document |
-| any other numeric column | Optional | Can be a ranking criterion after GPA, for example `entry_exam` |
+### 3.1 · Prepare the places file
 
-| Places file | Required | Meaning |
-|---|---|---|
-| `place` | Yes | Hospital, project or site |
-| `seats` | Yes | Number of students the place can take |
+1. In **Files**, select **Save templates** and choose a folder.
+2. Replace the examples on the `places` sheet with one name per row in `place`.
+3. Enter a whole number in `seats` for each place and save the file.
 
-Place names in the students file are written as in the places file; capital and small letters count as the same. Other column names in English or Arabic are recognised too, such as `ID`, `Student name`, `المعدل`, `Choice 1` or `الرغبة الأولى`. When a required column is not found, the program opens the window in which each item is matched to a column of the file; **Match student columns** and **Match place columns** open it again.
+<p align="center"><img src="images/en_places_file.png" width="760" alt="Prepare the places file"></p>
+<p><b>One workbook · <code dir="ltr">allocation_template.xlsx</code></b><br>Use the <code dir="ltr">places</code> and <code dir="ltr">students</code> sheets, or fill in <code dir="ltr">places_template.csv</code> and <code dir="ltr">students_template.csv</code> separately.</p>
 
-![Matching columns](images/en_28_mapping.png)
+[Contents](#contents)
 
-### The check
+<a name="students_file"></a>
 
-The program checks the files as soon as they are chosen. Problems are listed with their row, and the files are loaded once none is left: an empty or repeated ID, a GPA that is not a number, a choice or a priority place that is not in the places table, a place chosen twice by one student, a priority place that is not among the student's choices, a priority level that is not a whole number up to 9, seats that are not a whole number, a place listed twice. Warnings, such as fewer seats than students, a student with no choices or a GPA above 5, are listed to read and leave the files usable.
+### 3.2 · Prepare the students file
 
-![Problems found in a file](images/en_14_files_errors.png)
+1. Replace the sample rows in `students` with one unique `student_id` per student.
+2. Enter each student’s grade point average in `gpa`.
+3. Copy place names in preference order from `choice_1` onwards.
+4. For priority, enter a listed choice in `priority_place` and the need in `priority_reason`.
+5. Save the file with any extra numeric columns you need for ranking.
 
-Files without problems are loaded at once into an empty allocation, and the page then shows the current allocation.
+<p align="center"><img src="images/en_students_file.png" width="760" alt="Prepare the students file"></p>
+<p><b><strong>File format</strong></b><br>Keep the column headings and leave unused choices empty.</p>
 
-![Files loaded](images/en_02_files_loaded.png)
+[Contents](#contents)
 
-When the allocation already holds students, a new file is checked and then used in one of two ways:
+<a name="load"></a>
 
-- **Add to the current students** adds the students with a new ID, the places they need, and the choices of students who had none. Students already in the allocation stay as they are.
-- **Replace all students and places** starts again from the new files. With a students file alone the button reads **Replace all students**. Once a round is confirmed, a file can only add students.
+### 3.3 · Load the files
 
-## 3. Students
+1. Select **Students file** and open the workbook or students file.
+2. Select **Places file** for a separate places file only.
+3. Review any warnings or errors under **Checking your files**.
+4. Compare the student, place and seat totals with your files.
 
-![Students page](images/en_03_students.png)
+<p align="center"><img src="images/en_load.png" width="760" alt="Load the files"></p>
+<p><b><code dir="ltr">.xlsx</code> · <code dir="ltr">.xlsm</code> · <code dir="ltr">.csv</code></b><br>New projects load valid files automatically, including the <code dir="ltr">places</code> sheet in a shared workbook.</p>
 
-Find a student by ID, name or priority reason. The list beside the search box shows one group of students: all, with a priority, late, without a place, withdrawn, changed by hand, passed over, or lost a place to a lower GPA.
+[Contents](#contents)
 
-- **Add student** adds one student. Several students are added from a file on the Files page.
-- **Edit** opens the student's details: the name, the GPA, the other numeric columns, the choices in order and the priority.
-- **Withdraw** records a withdrawal with an optional reason; the student's seat becomes free for the next round. **Undo withdrawal** brings the student back.
-- **Delete** removes a student who has taken part in no confirmed round; a student in a confirmed round is withdrawn instead.
+<a name="columns"></a>
 
-![The details of a student, with a priority](images/en_24_priority.png)
+### 3.4 · Match unrecognised columns
 
-**This student has a priority** opens the four fields of the priority: the place, which is one of the student's choices; the reason; the level, where a higher level comes first; and a note, such as the document the priority rests on. The reasons already in use are offered in the list, and a new reason can be typed.
+1. Choose the students sheet under **Sheet**.
+2. Match **Student ID** and **GPA** to your headings.
+3. Tick only the choice columns under **Choice columns, in order**.
+4. Put the first choice at the top with **Move up** or **Move down**.
+5. Select **Use these columns**.
 
-The ID stays fixed once the student has taken part in an allocation. A student who holds a confirmed place keeps the ID, the GPA, the choices and the priority as they were when the place was given.
+<p align="center"><img src="images/en_columns.png" width="760" alt="Match unrecognised columns"></p>
+<p><b><strong>Match student columns</strong> · <strong>Match place columns</strong></b><br>If the dialogue does not open automatically, choose the matching button under <strong>Checking your files</strong>.</p>
 
-## 4. Places
+[Contents](#contents)
 
-![Places page](images/en_04_places.png)
+<a name="student"></a>
 
-The hospitals or projects and the number of students each can take. **Add place** adds a place; **Edit** renames it or changes its seats, and a new name is applied everywhere, including earlier rounds; **Delete** removes it, together with its place in the students' choices. Once students hold confirmed places at a place, its seats stay at their number or more, and the place cannot be deleted.
+### 3.5 · Correct a student’s details
 
-The table also shows how many students chose each place first, how many hold a priority there, how many are placed and how many seats are free. A number in colour in **First choice of** marks a place chosen first by more students than it has seats.
+1. Search by ID or name in **Students**.
+2. Double-click the student’s row.
+3. Correct **Name** or **GPA**.
+4. Select a choice and use **Move up** or **Move down** to reorder it.
+5. Select **Save**.
 
-## 5. Settings
+<p align="center"><img src="images/en_student.png" width="760" alt="Correct a student’s details"></p>
+<p><b><strong>Add student</strong></b><br>For a new student, enter a unique ID and GPA, then select each place and click <strong>Add</strong>.</p>
 
-![Settings page](images/en_05_settings.png)
+[Contents](#contents)
 
-### Allocation method
+<a name="priority"></a>
 
-Choose a method from the list; deferred acceptance is the default. The list groups the methods by the information they use, and the settings that the chosen method does not use are switched off.
+### 3.6 · Set a student’s priority level
 
-| Group in the list | Method | How it allocates |
-|---|---|---|
-| Use the places' orders | **Deferred acceptance** | Each place orders students by priority, then GPA. Students apply to their choices in order, and a place keeps the best applicants it can seat. No student is left wanting a place that took a student ranked below them there. |
-| | **Super-stable matching** | As deferred acceptance, but students equal on every criterion stay equal: no lottery breaks their tie. Such an allocation may not exist; the program then says so. |
-| | **Boston mechanism** | Each place first takes, in its order, the students who chose it first; students not yet placed then apply to their second choice, which takes them into the seats it still has; and so on. Places become final at each step, so a student can be passed over by a student ranked below them who chose the place higher. |
-| GPA order at every place | **GPA order** | Students choose one at a time in order of GPA, then any extra criteria; each takes their highest choice that still has a seat. Priorities are set aside. |
-| Ignore the places' orders | **Random serial dictatorship** | Students choose one at a time in an order drawn by lottery; each takes their highest choice that still has a seat. |
-| | **Probabilistic serial** | All students take shares of their highest choice that still has seats, at the same speed, until its seats run out. A student's shares are their chances of each place, and the lottery draws one allocation with these chances. |
-| | **Hungarian method with MacLean costs** | Finds the allocation with the lowest total cost over all students: choices 1 to 5 cost 1, 3, 7, 15 and 31, and any other place 94. A student can be placed outside their choices. |
-| | **Rank-maximal matching** | Places as many students as possible at their first choice, then as many as possible at their second choice, and so on. It can leave a student without a place whom another allocation would place. |
+1. In **Edit student**, tick **This student has a priority**.
+2. Choose a place from the student’s list under **Priority place**.
+3. Enter the need under **Reason**.
+4. Choose a **Level** from 2 to 9, with 9 highest.
+5. Enter any supporting reference under **Note**.
+6. Select **Save**.
 
-| Method | Priority | Ranking criteria | Lottery |
-|---|---|---|---|
-| Deferred acceptance | Used | Used | Orders students who are still equal |
-| Super-stable matching | Used | Used | Not used |
-| Boston mechanism | Used | Used | Orders students who are still equal |
-| GPA order | Set aside | Used | Orders students who are still equal |
-| Random serial dictatorship | Set aside | Set aside | Draws the order of the students |
-| Probabilistic serial | Set aside | Set aside | Draws the allocation from the students' chances |
-| Hungarian method with MacLean costs | Set aside | Set aside | Decides between allocations of the same cost |
-| Rank-maximal matching | Set aside | Set aside | Chooses among equally good allocations |
+<p align="center"><img src="images/en_priority.png" width="760" alt="Set a student’s priority level"></p>
+<p><b><strong>Priority</strong></b><br>Give priority for a need, such as a disability or a lack of transport.</p>
 
-### Priority
+[Contents](#contents)
 
-- **Priority always comes first**: at the place of their priority, a priority student comes before every student without a priority, whatever the GPA. A higher level comes before a lower one.
-- **Priority adds points to the GPA**: at the place of their priority, a level 2 student gains the chosen number of GPA points, a level 3 student twice that number, and so on. 0 means GPA alone.
+<a name="withdrawal"></a>
 
-**Priority reasons** lists the reasons in use and the number of students who hold each; **show** opens these students on the Students page. **Add reason** adds a reason in advance.
+### 3.7 · Record or undo a withdrawal
 
-### Ranking criteria
+1. Select the student in **Students**.
+2. Click **Withdraw**.
+3. Enter the reason if available.
+4. Select **OK** to record the withdrawal.
+5. To reverse it, filter by **Withdrawn** and select the student.
+6. Click **Undo withdrawal**.
 
-Students are compared by GPA first; equal values are decided by the next criterion, and students still equal by the lottery. Any numeric column of the students file can be added as a criterion, with higher or lower values better.
+<p align="center"><img src="images/en_withdrawal.png" width="760" alt="Record or undo a withdrawal"></p>
 
-### Use only each student's first choices
+[Contents](#contents)
 
-Limits the number of choices used in the first round. Later rounds use every choice.
+<a name="seats"></a>
 
-### Lottery
+### 3.8 · Check and change seat numbers
 
-The same lottery number gives the same result every time, and a student's draw depends only on their ID. **New lottery** draws a new number.
+1. Compare total seats with the student count in **Places**.
+2. Double-click the row for the place.
+3. Enter the new capacity under **Seats**.
+4. Select **Save**.
 
-### Compare methods
+<p align="center"><img src="images/en_seats.png" width="760" alt="Check and change seat numbers"></p>
+<p><b><strong>Add place</strong></b><br>For a new place, enter its name and seat count, then select <strong>Save</strong>.</p>
 
-**Compare methods** applies all 8 methods to the same students and seats, those not fixed by a confirmed round, with the same priorities and lottery, and changes nothing. The method chosen on the page is in bold, and a dash marks super-stable matching when no such allocation exists.
+[Contents](#contents)
 
-![Comparing the methods](images/en_26_compare.png)
+<a name="method"></a>
 
-| Measure | What it counts |
-|---|---|
-| Placed | Students with a place |
-| First choice | Students placed at their first choice |
-| One of the first 3 choices | Students placed at their first, second or third choice |
-| Average choice received | The mean position of the place received in the student's choices; a student with no place, or placed outside the choices used, counts as one below the last choice |
-| Priority students at their place | Priority students placed at the place of their priority |
-| Passed over by a student ranked below them | Students who want a place that took a student ranked below them there |
-| Lost a place to a lower GPA | Students who want a place that took a student with a lower GPA |
-| Without a place | Students left with no place |
-| Placed outside their choices | Students placed at a place they did not choose |
+### 3.9 · Choose a method and priority rule
 
-Every change to the settings is kept in the record of changes. After a round is confirmed, the settings apply to the next round.
+1. In **Settings**, choose an option under **Allocation method**.
+2. Select **Priority always comes first** to rank priority levels before GPA.
+3. For a points system, select **Priority adds points to the GPA** instead.
+4. Set **GPA points per level** if you chose the points system.
 
-## 6. Allocation
+<p align="center"><img src="images/en_method.png" width="760" alt="Choose a method and priority rule"></p>
+<p><b><strong>Priority</strong></b><br>Only <strong>Deferred acceptance</strong>, <strong>Super-stable matching</strong> and <strong>Boston mechanism</strong> use priority.</p>
 
-![Allocation page](images/en_07_alloc_round1.png)
+[Contents](#contents)
 
-1. Click **Run allocation**. When a method takes longer than a moment, a small window shows its name and the time; **Stop** ends the run and leaves the allocation as it was.
-2. Read the result. The six figures at the top are measures of the table in section 5, and the charts show which choice students received and the seats filled at each place.
-3. **Run again** after changing students, places or settings, or **Discard this round**.
-4. Click **Confirm round 1**. A confirmed round stays fixed.
+<a name="ranking"></a>
 
-![The window shown while a method works](images/en_29_run.png)
+### 3.10 · Set ranking and lottery options
 
-### Why this result
+1. Choose an extra numeric column and select **Add criterion** to break GPA ties.
+2. Tick **Use only the first** and set a first-round limit if needed.
+3. Keep the same **Lottery number** to repeat a draw on unchanged data.
+4. Select **Compare methods** to preview the alternatives.
 
-Select a student in the table to read why they have their place: the place and the choice received, each place they ranked higher, and the student who came before them there and by what. **Letter (PDF)** saves the letter of the selected student.
+<p align="center"><img src="images/en_ranking.png" width="760" alt="Set ranking and lottery options"></p>
+<p><b><strong>Settings</strong></b><br>Later rounds use all choices with free seats. Grey controls do not apply to the selected method.</p>
 
-![Why a student has their place](images/en_07c_alloc_why.png)
+[Contents](#contents)
 
-### Later rounds
+<a name="run"></a>
 
-When students are waiting for a place (late students, students restored after a withdrawal, or students left without a seat), the page offers **Place the waiting students in round 2**. The new round places them in the free seats; confirmed places stay as they are.
+### 3.11 · Run the first round
 
-![Rounds on the example data](images/en_fig_rounds.png)
+1. Check the method beside **Allocation**.
+2. Verify the student, place and seat counts.
+3. Select **Run allocation**.
+4. Compare **Placed** with the number of students.
 
-![Students waiting](images/en_08_alloc_waiting.png)
+<p align="center"><img src="images/en_run.png" width="760" alt="Run the first round"></p>
+<p><b><strong>First choice</strong></b><br>In the example, all 80 students received a place and 66 received their first choice.</p>
 
-### Changes by hand
+[Contents](#contents)
 
-Once every round is confirmed, select a student and click **Change place…**. The student can be moved to a free seat or swapped with another student, with a stated reason. Before the change is applied, the window shows what it does, including the students who would be passed over.
+<a name="results"></a>
 
-![Moving a student](images/en_20_change_move.png)
+### 3.12 · Check an individual result
 
-![Swapping two students](images/en_21_change_swap.png)
+1. Search by ID below **Why this result**.
+2. Select the row and check **Place** and **Choice**.
+3. Read the explanation for this student’s result.
+4. Select **Letter (PDF)** to save this student’s letter if needed.
 
-![Every round confirmed](images/en_10_alloc_confirmed.png)
+<p align="center"><img src="images/en_results.png" width="760" alt="Check an individual result"></p>
+<p><b><strong>Without a place</strong></b><br>Clear the search and select this filter to find students still waiting.</p>
 
-## 7. Timetable
+[Contents](#contents)
 
-When a place cannot take all its students at the same time, they are split into shifts that share the working hours of the training day. Each student trains in their shift on the training day every week of the training period.
+<a name="confirm"></a>
 
-![Shifts on the example data](images/en_fig_shifts.png)
+### 3.13 · Confirm the round
 
-![Timetable page](images/en_11b_timetable.png)
+1. Check that the round is ready to confirm.
+2. Select **Confirm round 1** once the results are final.
+3. Select **Yes** to fix these places for later rounds.
 
-1. **Training period**: set the start and end dates. The number of weeks follows from the dates and can be changed, for example for a break.
-2. **Shifts at each place**: enter how many students the place takes at a time, its working hours and its training day. The number of shifts follows from the number at a time, and the working hours are divided equally between the shifts. The place's students are split evenly across the shifts in order of ID.
-3. **Students by shift**: a student can be moved to another shift. **Split again evenly** returns to the even split. Students placed later join the shift with the fewest students.
+<p align="center"><img src="images/en_confirm.png" width="760" alt="Confirm the round"></p>
+<p><b><strong>Run again</strong> · <strong>Discard this round</strong></b><br>Before confirmation, rerun after edits or discard the round to return its students to waiting.</p>
 
-**Save timetable (PDF)** gives one page per place, and **Save timetable (Excel)** one sheet per place, each with the training day, the working hours and the training period. The page names the places that hold students and have no training day yet.
+[Contents](#contents)
 
-## 8. Lists and letters
+<a name="late"></a>
 
-![Lists and letters page](images/en_11_export.png)
+### 3.14 · Place late students
 
-| File | Contents | For |
-|---|---|---|
-| **Full results (Excel)** | Every student with their place, choice, round, priority and the reason for their result; a summary; a sheet for each place; the record of changes | The coordinator |
-| **Lists for places (PDF)** | One page per hospital or project with the IDs and names of its students | Each place |
-| **Letters for students (PDF)** | One page per student with their place and the reasons, naming no other student | Each student |
+1. After confirmation, load the late entries through **Students file**.
+2. Check the number of students in the incoming file.
+3. Select **Add to the current students**.
+4. Open **Allocation** and check the waiting count and free seats.
+5. Select the next round button, shown here as **Place the waiting students (1) in round 2**.
 
-The training timetable is saved on the Timetable page, and the letter of one student on the Allocation page. While the last round is not confirmed, the files show it as it stands and the page says so.
+<p align="center"><img src="images/en_late.png" width="760" alt="Place late students"></p>
+<p><b><strong>Allocation</strong></b><br>Review and confirm the new round. Earlier confirmed places stay fixed.</p>
 
-## 9. Record of changes
+[Contents](#contents)
 
-![Record of changes](images/en_12_record.png)
+<a name="move"></a>
 
-Every change is listed with its time and reason: files loaded, students added, edited, withdrawn or deleted, priorities, places, settings, rounds run, discarded and confirmed, changes by hand, and changes to the timetable. The search box finds entries by any word. The record is saved with the allocation and included in the Excel results.
+### 3.15 · Move a student to a free seat
 
-## 10. Late students
+1. In **Allocation**, select the student and click **Change place…** after confirmation.
+2. Select **Move to a free seat**.
+3. Choose the new place under **Move to**.
+4. Type the reason for the change under **Reason**.
+5. Review **What this change does**.
+6. Select **Apply change**.
 
-Students who submit after a round is confirmed are added from a file on the Files page (**Add to the current students**) or one by one on the Students page (**Add student**). A file can hold new students and the choices of students who had none. They are marked late and placed in the next round, in the free seats; confirmed places stay as they are. On the timetable, each joins the shift with the fewest students at their place. Students without a place for another reason, such as a student restored after a withdrawal or taken out of a place by hand, are placed in the same way.
+<p align="center"><img src="images/en_move.png" width="760" alt="Move a student to a free seat"></p>
 
-## 11. Saving and opening an allocation
+[Contents](#contents)
 
-**Save** writes the whole allocation (students, places, settings, rounds, the timetable and the record of changes) to one `.allocation` file, and **Open** reads it back; a saved allocation dropped on the Files page opens too. **New** starts an empty allocation. Ctrl+S saves, Ctrl+Shift+S saves under another name, Ctrl+O opens and Ctrl+N starts a new allocation. When the program is closed with unsaved changes, it asks whether to save them first.
+<a name="swap"></a>
+
+### 3.16 · Swap two students’ places
+
+1. Select the first student and click **Change place…** after confirmation.
+2. Select **Swap with another student**.
+3. Choose a student at a different place under **Swap with**.
+4. Type the reason for the change under **Reason**.
+5. Check both destinations and any warnings under **What this change does**.
+6. Select **Apply change**.
+
+<p align="center"><img src="images/en_swap.png" width="760" alt="Swap two students’ places"></p>
+
+[Contents](#contents)
+
+<a name="hours"></a>
+
+### 3.17 · Set training days and hours
+
+1. In **Timetable**, enter the **Start** and **End** dates.
+2. Check the calculated value under **Weeks**.
+3. Under **At a time**, enter how many students each place can train together.
+4. Set the start and finish under **Working hours**.
+5. Select the **Training day** for each place.
+6. Check the shift times beneath each row.
+
+<p align="center"><img src="images/en_hours.png" width="760" alt="Set training days and hours"></p>
+<p><b>08:00–16:00</b><br>Two shifts in an 8-hour training day are 4 hours each at the same place.</p>
+
+[Contents](#contents)
+
+<a name="shifts"></a>
+
+### 3.18 · Adjust shifts and save the timetable
+
+1. Select a place under **Students by shift**.
+2. Change a student’s time slot in the **Shift** column if needed.
+3. Use **Split again evenly** only to reset that place’s shifts.
+4. Select **Save timetable (Excel)** for one sheet per place.
+5. Select **Save timetable (PDF)** for a printable page per place.
+
+<p align="center"><img src="images/en_shifts.png" width="760" alt="Adjust shifts and save the timetable"></p>
+
+[Contents](#contents)
+
+<a name="timetable"></a>
+
+### 3.19 · Read the printed timetable
+
+1. Find the page headed with the place name.
+2. Check the training day and working hours above the table.
+3. Read the shift number and its start and finish times.
+4. Find the student’s ID and name under that shift.
+5. Check the weeks and training start and end dates below the table.
+
+<p align="center"><img src="images/en_timetable.png" width="760" alt="Read the printed timetable"></p>
+
+[Contents](#contents)
+
+<a name="letters"></a>
+
+### 3.20 · Export results and print letters
+
+1. Select **Save Excel file** for the full results.
+2. Select **Save lists** for a PDF grouped by place.
+3. Select **Save letters** and save the PDF with one letter per student.
+4. Select **Open file** and press `Ctrl+P` in the PDF viewer to print.
+
+<p align="center"><img src="images/en_letters.png" width="760" alt="Export results and print letters"></p>
+<p><b><strong>Letter (PDF)</strong></b><br>For one letter, select the student under <strong>Why this result</strong> on the <strong>Allocation</strong> page.</p>
+
+[Contents](#contents)
+
+<a name="record"></a>
+
+### 3.21 · Find a change
+
+1. Open **Record of changes**.
+2. Enter a place name or student ID in the search box.
+3. Check **Time** and **Change** to identify the entry.
+4. Read **Details** and any recorded **Reason**.
+
+<p align="center"><img src="images/en_record.png" width="760" alt="Find a change"></p>
+<p><b><code dir="ltr">Hospital A</code></b><br>The example shows a change to Monday and a limit of 10 students at a time.</p>
+
+[Contents](#contents)
+
+<a name="project"></a>
+
+### 3.22 · Save and reopen a project
+
+1. Select **Save** and choose a file name and folder the first time.
+2. Check the `.allocation` file name above the buttons.
+3. Select **Open** and choose the saved file to resume work.
+
+<p align="center"><img src="images/en_project.png" width="420" alt="Save and reopen a project"></p>
+<p><b><code dir="ltr">Ctrl+Shift+S</code></b><br>Save a separate copy before changing a project.</p>
+
+[Contents](#contents)
+
+<a name="language"></a>
+
+### 3.23 · Switch the interface language
+
+1. Select **Program settings** at the bottom of the sidebar.
+2. Choose a language from **Language**.
+3. Select **Save** to update the interface.
+
+<p align="center"><img src="images/en_language.png" width="760" alt="Switch the interface language"></p>
+<p><b><strong>PDF paper size</strong></b><br>Choose <code dir="ltr">A4</code> or <strong>Letter</strong> here before exporting PDFs.</p>
+
+[Contents](#contents)
+
+<a name="methods"></a>
+
+## 4 · Eight allocation methods
+
+| Method | What students receive |
+| --- | --- |
+| **Deferred acceptance** | Places hold top applicants as students try choices in order. |
+| **Super-stable matching** | No draw breaks ties, so allocation may fail. |
+| **Boston mechanism** | First choices secure seats before second choices. |
+| **GPA order** | Higher GPAs get first pick of available seats. |
+| **Random serial dictatorship** | Students take their best choice left in lottery order. |
+| **Probabilistic serial** | Students share chances before a draw assigns seats. |
+| **Hungarian method with MacLean costs** | Favours high choices but may assign unlisted places. |
+| **Rank-maximal matching** | Maximises first choices, then seconds, and so on. |
+
+[Contents](#contents)
+
+<a name="file_errors"></a>
+
+## 5.1 · Troubleshooting files
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| The student ID, GPA or choice columns were not found. Match the columns. | Unrecognised headings. | Use **Match student columns** to assign the required columns. |
+| The place name or seats column was not found. Match the columns. | A required heading is missing. | Use **Match place columns** to identify both columns. |
+| Students, row 3: ID 'S001' already appears in row 2. | Two rows share an ID. | Correct the ID in row 3 or remove the duplicate. |
+| Students, row 3 (ID S001), column choice_1: 'Hospital X' is not in the places table. | The choice has no matching place. | Copy the exact name from `place` or add the missing place. |
+| Students, row 3 (ID S001): no choices. | The choice cells are blank. | Enter the ranked choices or add them later. |
+| Places, row 3: seats of 'Hospital A' must be a whole number from 0 to 100000, found '2.5'. | A fractional seat count. | Enter a whole number and reload the file. |
+| The file could not be saved: it is open in another program or the folder does not allow writing. | The file is locked or the folder is restricted. | Close the file elsewhere or save a copy in another folder. |
+
+[Contents](#contents)
+
+<a name="errors"></a>
+
+## 5.2 · Troubleshooting allocations
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| Choose the place of the priority. | Priority is ticked without a place. | Choose a listed place or clear **This student has a priority**. |
+| Write the reason for the priority. | Priority has no reason. | Fill in **Reason** before saving. |
+| No super-stable allocation exists for these students and seats. Choose another method. | Ties prevent a valid result. | Try **Deferred acceptance** in **Settings**. |
+| Data or settings changed. Run again before confirming. | The current round predates an edit. | Click **Run again** and recheck placements. |
+| Write the reason for this change. | A move or swap has no reason. | Enter **Reason** before applying the change. |
+| Choose the training day of at least one place. | No place has a training day. | Select a day for each place with students. |
+| The working hours of Hospital A end before they start. | The finish time is too early. | Set the finish later on the same day. |
+| The end of the training period comes before its start. | The dates are reversed. | Correct **Start** and **End**. |
+
+[Contents](#contents)
+
+<a name="terms"></a>
+
+## 6 · Glossary
+
+| Term | Meaning |
+| --- | --- |
+| Student ID | A unique number or code for one student. |
+| GPA | Grade point average used to rank students. |
+| Place | A training site or project that accepts students. |
+| Seat | Capacity for one student at a place. |
+| Choice | A place on a student’s ordered list of preferences. |
+| Priority | Preference for a student with a need at a particular place. |
+| Priority level | The strength of a priority, from 2 to 9. |
+| Lottery number | The number used to reproduce a draw on the same data. |
+| Round | One allocation of waiting students to available seats. |
+| Confirmation | Fixes a round’s placements for future rounds. |
+| Shift | A time slot within one training day at a place. |
+| Project | An `.allocation` file with the data, rounds, timetable and changes. |
+
+[Contents](#contents)
